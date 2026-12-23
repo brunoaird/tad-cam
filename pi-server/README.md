@@ -37,6 +37,7 @@ une caméra.
    configurés sur le Pi (eth0 = 192.168.10.2, eth0.20 = 192.168.20.2 ; voir le volet réseautique).
 2. Installer Docker : `curl -fsSL https://get.docker.com | sudo sh`
    puis `sudo usermod -aG docker $USER` et se reconnecter.
+   Installer Git aussi (absent de Raspberry Pi OS Lite) : `sudo apt install -y git`.
 3. Sur le Pi : `git clone https://github.com/brunoaird/tad-cam.git` (dans `/home/pi`), puis dans `tad-cam/pi-server` :
    `./mise-a-jour.sh` (télécharge l'image publiée et démarre le serveur).
 4. Logs : `docker compose logs -f`. Après une modification de `tadcam.ini` :
@@ -53,8 +54,10 @@ et publiée sur `ghcr.io`. Sur le Pi :
   sudo cp systemd/tadcam-maj.service systemd/tadcam-maj.timer /etc/systemd/system/
   sudo systemctl enable --now tadcam-maj.timer
   ```
-  (adapter le chemin dans `tadcam-maj.service` si le dossier n'est pas
-  `/home/pi/tad-cam/pi-server`). Le Pi ne se met jamais à jour à l'allumage, donc pas
+  Le service tourne en tant qu'utilisateur `pi` : si le dépôt a été cloné par
+  un autre utilisateur ou ailleurs que `/home/pi/tad-cam/pi-server`, adapter
+  `User=` et le chemin dans `tadcam-maj.service`. Vérifier avec
+  `sudo systemctl start tadcam-maj` puis `journalctl -u tadcam-maj`. Le Pi ne se met jamais à jour à l'allumage, donc pas
   de surprise pendant un tournoi.
 - Revenir à une version précise : `TADCAM_IMAGE=ghcr.io/brunoaird/tadcam-serveur:1.0.0 docker compose up -d`.
 - Sans Internet ou pour tester du code modifié : `docker compose up -d --build`

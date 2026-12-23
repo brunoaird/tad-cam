@@ -16,6 +16,9 @@ documentation) s'ajouteront dans leurs propres dossiers.
 ## Installer le serveur sur le Pi
 
 ```
+sudo apt install -y git
+curl -fsSL https://get.docker.com | sudo sh && sudo usermod -aG docker $USER
+# se déconnecter puis se reconnecter, ensuite :
 git clone https://github.com/brunoaird/tad-cam.git
 cd tad-cam/pi-server
 ./mise-a-jour.sh

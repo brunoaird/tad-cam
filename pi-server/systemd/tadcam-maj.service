@@ -5,5 +5,9 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-# Remplacer le chemin si le dossier pi-server est ailleurs
+# Même utilisateur que celui qui a fait git clone (membre du groupe docker),
+# sinon git refuse le dossier et docker-compose.yml n'est pas mis à jour.
+User=pi
+Group=docker
+# Remplacer User= et le chemin si le dépôt est ailleurs ou cloné par un autre utilisateur
 ExecStart=/home/pi/tad-cam/pi-server/mise-a-jour.sh
