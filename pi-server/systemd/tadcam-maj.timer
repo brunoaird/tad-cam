@@ -1,0 +1,10 @@
+[Unit]
+Description=TAD-CAM - mise à jour chaque nuit à 4 h
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+RandomizedDelaySec=15min
+Persistent=false
+
+[Install]
+WantedBy=timers.target

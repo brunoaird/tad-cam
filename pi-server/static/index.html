@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAD-CAM</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <button id="retour" class="hidden" aria-label="Retour à la liste">&larr; Toutes les cibles</button>
+  <h1 id="titre">TAD-CAM</h1>
+</header>
+
+<main>
+  <section id="liste">
+    <p id="vide" class="hidden">Aucune caméra détectée pour l'instant. La page se met à jour toute seule.</p>
+    <div id="grille"></div>
+  </section>
+
+  <section id="vue" class="hidden">
+    <h2 id="vue-nom"></h2>
+    <div class="cadre">
+      <img id="vue-img" alt="">
+      <div id="vue-etat" class="etat hidden">Caméra hors ligne</div>
+    </div>
+    <p class="aide">L'image se rafraîchit chaque seconde. Pincez pour zoomer.</p>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

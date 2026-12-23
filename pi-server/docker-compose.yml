@@ -1,0 +1,30 @@
+# TAD-CAM avec Docker.
+# Démarrer / mettre à jour : docker compose pull && docker compose up -d
+# (ou ./mise-a-jour.sh). Pour construire l'image sur le Pi à partir du code
+# local plutôt que de la télécharger : docker compose up -d --build
+services:
+  tadcam:
+    image: ${TADCAM_IMAGE:-ghcr.io/brunoaird/tadcam-serveur:latest}
+    build: .
+    pull_policy: missing
+    container_name: tadcam
+    restart: unless-stopped
+    # Réseau de l'hôte : le conteneur voit eth0 (spectateurs) et eth0.20 (caméras)
+    # comme le Pi lui-même. Indispensable pour écouter sur 192.168.10.2 et
+    # 192.168.20.2, scanner les caméras et voir leur vraie adresse IP.
+    network_mode: host
+    # Disque RAM : site + images, effacé à chaque redémarrage
+    tmpfs:
+      - /mnt/tadcam-ram:size=64m,mode=0755,noexec,nosuid,nodev
+    volumes:
+      # Modifier ce fichier puis : docker compose restart
+      - ./tadcam.ini:/etc/tadcam/tadcam.ini:ro
+    # Sécurité : système de fichiers en lecture seule, seul le port < 1024 est permis
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }

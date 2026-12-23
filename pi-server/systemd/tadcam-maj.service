@@ -1,0 +1,9 @@
+[Unit]
+Description=TAD-CAM - mise à jour de l'image Docker
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Remplacer le chemin si le dossier pi-server est ailleurs
+ExecStart=/home/pi/tad-cam/pi-server/mise-a-jour.sh
